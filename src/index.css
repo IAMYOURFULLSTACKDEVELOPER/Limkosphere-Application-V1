@@ -1,0 +1,119 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --cream-rgb: 239, 236, 227;
+  --sky-rgb: 143, 171, 212;
+  --sky-deep-rgb: 74, 112, 169;
+  --danger-rgb: 209, 143, 143;
+  --navy: #000000;
+  --navy-deep: #06090d;
+  --navy-mid: #0f1724;
+  --gold: #efece3;
+  --gold-dim: #d7d3ca;
+  --gold-light: #f7f4ed;
+  --sky: #8fabd4;
+  --sky-deep: #4a70a9;
+  --surface: rgba(var(--sky-rgb), 0.14);
+  --surface2: rgba(var(--sky-rgb), 0.2);
+  --surface3: rgba(var(--sky-rgb), 0.28);
+  --surface-soft: rgba(var(--cream-rgb), 0.05);
+  --border: rgba(var(--sky-rgb), 0.34);
+  --border2: rgba(var(--cream-rgb), 0.14);
+  --text: #efece3;
+  --muted: rgba(var(--cream-rgb), 0.64);
+  --danger: #d18f8f;
+  --success: #8fabd4;
+  --info: #4a70a9;
+  --danger-bg: rgba(var(--danger-rgb), 0.14);
+  --danger-border: rgba(var(--danger-rgb), 0.34);
+  --success-bg: rgba(var(--sky-rgb), 0.14);
+  --success-border: rgba(var(--sky-rgb), 0.3);
+  --info-bg: rgba(var(--sky-deep-rgb), 0.2);
+  --info-border: rgba(var(--sky-deep-rgb), 0.34);
+  --input-bg: rgba(var(--cream-rgb), 0.05);
+  --input-border: rgba(var(--cream-rgb), 0.12);
+  --focus-ring: rgba(var(--sky-rgb), 0.18);
+  --overlay: rgba(0, 0, 0, 0.8);
+  --shadow: 0 20px 60px rgba(0,0,0,0.4);
+  --radius: 12px;
+  --tr: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(var(--sky-rgb), 0.18), transparent 30%),
+    radial-gradient(circle at 80% 20%, rgba(var(--sky-deep-rgb), 0.22), transparent 24%),
+    linear-gradient(180deg, #0f1827 0%, #05080d 52%, #000000 100%);
+  color: var(--text);
+  overflow: hidden;
+}
+
+body {
+  min-height: 100%;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(var(--sky-rgb), 0.4); border-radius: 999px; }
+
+input, select, textarea, button {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+button {
+  color: inherit;
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sky);
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(var(--sky-rgb), 0.3);
+  color: var(--gold-light);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40%           { transform: translateY(-5px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in  { animation: fadeIn  0.3s ease forwards; }
+.slide-up { animation: slideUp 0.3s ease forwards; }
